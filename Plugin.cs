@@ -2,6 +2,7 @@ using ClassIsland.Core.Abstractions;
 using ClassIsland.Core.Attributes;
 using ClassIsland.Core.Extensions.Registry;
 using ClassIsland.RateLimit.Controls;
+using ClassIsland.RateLimit.Icons;
 using ClassIsland.RateLimit.Models;
 using ClassIsland.RateLimit.Services;
 using ClassIsland.Shared;
@@ -42,19 +43,19 @@ public class Plugin : PluginBase
 
         // 2. 注册三条独立规则
         services.AddRule<IntervalRateLimitSettings, IntervalRateLimitRuleSettingsControl>(
-            IntervalRuleId, "限频：时间间隔", "\uE916");
+            IntervalRuleId, "限频：时间间隔", FluentIcons.TimerRegular);
         services.AddRule<TimePointRateLimitSettings, TimePointRateLimitRuleSettingsControl>(
-            TimePointRuleId, "限频：时间点", "\uE916");
+            TimePointRuleId, "限频：时间点", FluentIcons.ClockAlarmRegular);
         services.AddRule<TimeRangeRateLimitSettings, TimeRangeRateLimitRuleSettingsControl>(
-            TimeRangeRuleId, "限频：时间段", "\uE916");
+            TimeRangeRuleId, "限频：时间段", FluentIcons.CalendarClockRegular);
 
         // 2.5 注册"应用设置为"规则
         services.AddRule<AppSettingsRuleSettings, AppSettingsRuleSettingsControl>(
-            AppSettingsRuleId, "应用设置为", "\uE713");
+            AppSettingsRuleId, "应用设置为", FluentIcons.SettingsRegular);
 
         // 2.6 注册"当身份认证成功时"规则
         services.AddRule<AuthorizeSuccessRuleSettings, AuthorizeSuccessRuleSettingsControl>(
-            AuthorizeSuccessRuleId, "当身份认证成功时", "\uE77B");
+            AuthorizeSuccessRuleId, "当身份认证成功时", FluentIcons.ShieldCheckmarkRegular);
 
         // 3. 注册"记录限频执行"行动
         services.AddAction<RateLimitRecordAction, RateLimitRecordActionSettingsControl>();

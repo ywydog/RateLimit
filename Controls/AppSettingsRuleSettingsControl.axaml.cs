@@ -11,6 +11,7 @@ using Avalonia.Media;
 using Avalonia.VisualTree;
 using ClassIsland.Core;
 using ClassIsland.Core.Abstractions.Controls;
+using ClassIsland.RateLimit.Icons;
 using ClassIsland.RateLimit.Models;
 using ClassIsland.RateLimit.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -117,7 +118,7 @@ public partial class AppSettingsRuleSettingsControl : RuleSettingsControlBase<Ap
             list.Add(new AppSettingsPropertyInfo
             {
                 Name = settingsInfo?.Name ?? property.Name,
-                Glyph = settingsInfo?.Glyph ?? "\uE7C9",
+                Glyph = settingsInfo?.Glyph ?? FluentIcons.EditRegular,
                 PropertyName = property.Name,
                 Type = property.PropertyType,
                 Enums = enums,
@@ -393,7 +394,7 @@ public partial class AppSettingsRuleSettingsControlViewModel : ObservableObject
 public class AppSettingsPropertyInfo
 {
     public string Name { get; init; } = "";
-    public string Glyph { get; init; } = "\uE7C9";
+    public string Glyph { get; init; } = FluentIcons.EditRegular;
     public string PropertyName { get; init; } = "";
     public Type Type { get; init; } = null!;
     public string[]? Enums { get; init; }

@@ -7,6 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:ClassIsland.RateLimit.Controls"
     xmlns:ci="http://classisland.tech/schemas/xaml/core"
+    xmlns:icons="clr-namespace:ClassIsland.RateLimit.Icons"
     xmlns:settings="clr-namespace:ClassIsland.RateLimit.Models"
     xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
     mc:Ignorable="d"
@@ -20,8 +21,7 @@
                   RowDefinitions="Auto Auto *">
                 <TextBlock Margin="0 0 0 8"
                            Text="选择应用设置"
-                           FontSize="14"
-                           FontWeight="SemiBold" />
+                           Theme="{StaticResource SubtitleTextBlockStyle}" />
                 <TextBox x:Name="PropertyPickerSearchBox"
                          Grid.Row="1"
                          TextChanged="SearchTextBox_OnTextChanged"
@@ -86,7 +86,14 @@
             <DataTemplate x:Key=".string">
                 <TextBox VerticalAlignment="Center"
                          MinWidth="200"
-                         Text="{Binding #This.ViewModel.InputValue}" />
+                         Text="{Binding #This.ViewModel.InputValue}"
+                         AcceptsReturn="{Binding #This.ViewModel.IsInContentPresenter2}">
+                    <TextBox.Styles>
+                        <Style Selector="TextBox[AcceptsReturn=True]">
+                            <Setter Property="TextWrapping" Value="Wrap" />
+                        </Style>
+                    </TextBox.Styles>
+                </TextBox>
             </DataTemplate>
         </local:AppSettingsRuleControlTemplateSelector>
 
@@ -95,34 +102,38 @@
     <StackPanel Classes="settings-container"
                 Spacing="8">
 
-        <ci:IconText Glyph="&#xE713;" Text="应用设置为" />
+        <ci:IconText Glyph="{x:Static icons:FluentIcons.SettingsRegular}" Text="应用设置为" />
 
         <ci:Field Label="属性">
             <Button Height="30"
                     VerticalAlignment="Center"
                     Click="SelectorButton_OnClick">
                 <ci:IconText MinHeight="23"
-                             Glyph="{Binding #This.ViewModel.CurrentPropertyInfo.Glyph, FallbackValue=&#xE7C9;}"
+                             Glyph="{Binding #This.ViewModel.CurrentPropertyInfo.Glyph, FallbackValue={x:Static icons:FluentIcons.EditRegular}}"
                              Text="{Binding #This.ViewModel.CurrentPropertyInfo.Name, FallbackValue=选择…}" />
             </Button>
         </ci:Field>
 
         <ci:Field Label="期望值">
             <Grid ColumnDefinitions="* Auto">
-                <ContentPresenter x:Name="PropertyInputer1" />
-                <Button x:Name="FillCurrentValueButton"
-                        Grid.Column="1"
-                        Margin="4 0 0 0"
-                        Padding="8 0"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Center"
-                        Click="FillCurrentValueButton_OnClick"
-                        ToolTip.Tip="填入当前值">
-                    <ci:IconText MinHeight="23" Glyph="&#xE47C;" Text="当前值" />
-                </Button>
+                <ContentPresenter x:Name="PropertyInputer1"
+                                  IsVisible="{Binding !#This.ViewModel.IsInContentPresenter2}" />
+                <ci:AnimatedIconButton x:Name="FillCurrentValueButton"
+                                       Grid.Column="1"
+                                       Margin="4 0 0 0"
+                                       Padding="0"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Stretch"
+                                       VerticalContentAlignment="Stretch"
+                                       Glyph="{x:Static icons:FluentIcons.ArrowImportRegular}"
+                                       Text="当前值"
+                                       Click="FillCurrentValueButton_OnClick"
+                                       Theme="{StaticResource TransparentButton}"
+                                       ToolTip.Tip="填入当前值" />
             </Grid>
         </ci:Field>
-        <ContentPresenter x:Name="PropertyInputer2" />
+        <ContentPresenter x:Name="PropertyInputer2"
+                          IsVisible="{Binding #This.ViewModel.IsInContentPresenter2}" />
 
         <TextBlock Classes="l-instructive"
                    TextWrapping="Wrap"
