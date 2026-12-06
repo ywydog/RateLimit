@@ -1,5 +1,6 @@
 using ClassIsland.Core.Abstractions.Automation;
 using ClassIsland.Core.Attributes;
+using ClassIsland.Core.Icons;
 using ClassIsland.RateLimit.Services;
 using ClassIsland.Shared;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,7 +12,7 @@ namespace ClassIsland.RateLimit;
 /// "记录限频执行" 行动。放在工作流末尾，让服务在动作真执行后再记一次。
 /// 这样可以避免 Rule 端默认记录 + Action 端再次记录造成的重复计数（如果用户同时配了规则 + 行动）。
 /// </summary>
-[ActionInfo(Plugin.RecordActionId, "记录限频执行", "\uE916", addDefaultToMenu: false)]
+[ActionInfo(Plugin.RecordActionId, "记录限频执行", FluentIcons.RecordRegular, addDefaultToMenu: false)]
 public class RateLimitRecordAction : ActionBase
 {
     private readonly ILogger<RateLimitRecordAction> _logger;

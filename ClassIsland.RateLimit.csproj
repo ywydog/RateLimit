@@ -11,10 +11,6 @@
     <RootNamespace>ClassIsland.RateLimit</RootNamespace>
   </PropertyGroup>
 
-  <PropertyGroup>
-    <ClassIslandPluginSdkVersion>2.0.0.*</ClassIslandPluginSdkVersion>
-  </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="ClassIsland.PluginSdk" Version="2.1.1.1">
       <ExcludeAssets>runtime; native</ExcludeAssets>

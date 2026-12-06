@@ -5,7 +5,7 @@ on:
   push:
     branches: [ main, new/for2.2 ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, new/for2.2 ]
 
 jobs:
   build:
@@ -22,14 +22,14 @@ jobs:
       - name: Install ClassIsland.PluginSdk.Cli
         run: dotnet tool install --global ClassIsland.PluginSdk.Cli
 
+      - name: Restore dependencies
+        run: dotnet restore
+
       - name: Verify 2.2 migration (dry-run)
         shell: powershell
         run: |
           $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
-          cipx migrate --dry-run; if ($LASTEXITCODE -eq 0 -or $LASTEXITCODE -eq 2) { exit 0 } else { exit $LASTEXITCODE }
-
-      - name: Restore dependencies
-        run: dotnet restore
+          cipx migrate --dry-run
 
       - name: Build CIPX
         run: dotnet publish -p:CreateCipx=true --configuration Release --no-restore
@@ -39,4 +39,4 @@ jobs:
         with:
           name: classisland-ratelimit-cipx-artifacts
           path: |
-            D:\a\RateLimit\RateLimit\cipx\ClassIsland.RateLimit.cipx
+            ${{ github.workspace }}\cipx\ClassIsland.RateLimit.cipx

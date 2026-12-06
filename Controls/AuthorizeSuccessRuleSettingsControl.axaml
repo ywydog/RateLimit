@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:ClassIsland.RateLimit.Controls"
     xmlns:ci="http://classisland.tech/schemas/xaml/core"
+    xmlns:icons="clr-namespace:ClassIsland.Core.Icons;assembly=ClassIsland.Core"
     xmlns:settings="clr-namespace:ClassIsland.RateLimit.Models"
     mc:Ignorable="d"
     d:DesignHeight="450" d:DesignWidth="800">
@@ -13,7 +14,7 @@
                 Classes="settings-container"
                 Spacing="8">
 
-        <ci:IconText Glyph="&#xE77B;" Text="当身份认证成功时" />
+        <ci:IconText Glyph="{x:Static icons:FluentIcons.ShieldCheckmarkRegular}" Text="当身份认证成功时" />
 
         <ci:Field Label="认证凭据">
             <ci:CredentialEditControl CredentialString="{Binding Settings.CredentialString, Mode=TwoWay}" />

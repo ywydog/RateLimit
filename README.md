@@ -8,7 +8,7 @@
 
 ## 兼容性
 
-- ClassIsland 2.x（≥ 2.0.0）
+- ClassIsland 2.2（≥ 2.2.0）
 - 操作系统：Windows / macOS / Linux（取决于宿主平台）
 
 ## 功能概览
